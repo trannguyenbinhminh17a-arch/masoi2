@@ -862,7 +862,7 @@ function trumpetCancel(room, p) {
 // ============================================================
 const app = express();
 app.get('/health', (req, res) => res.send('ok'));
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, '..', 'index.html')));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
 
