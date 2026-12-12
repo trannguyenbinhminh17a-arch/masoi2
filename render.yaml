@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ma-soi-online
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: ma-soi-redis
+          property: connectionString
+  - type: redis
+    name: ma-soi-redis
+    plan: free
+    ipAllowList: []
